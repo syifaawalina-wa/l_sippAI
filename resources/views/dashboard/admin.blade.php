@@ -1,68 +1,164 @@
 <!-- Admin Dashboard -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-    <!-- Total Mahasiswa -->
-    <div class="bg-white overflow-hidden shadow rounded-lg">
-        <div class="p-5">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <i class="fas fa-users text-2xl text-blue-600"></i>
+
+<!-- Menu Kelola Section -->
+<div class="mb-8">
+    <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold text-gray-900 flex items-center">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center mr-3">
+                <i class="fas fa-cog text-white"></i>
+            </div>
+            Menu Kelola
+        </h3>
+        <span class="text-sm text-gray-500">Panel Manajemen Sistem</span>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <a href="{{ route('admin.kelola-akun') }}" class="group bg-white p-5 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-gray-200 hover:border-blue-400 hover:-translate-y-1">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-14 h-14 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform shadow-lg">
+                    <i class="fas fa-users-cog text-2xl text-white"></i>
                 </div>
-                <div class="ml-5 w-0 flex-1">
-                    <dl>
-                        <dt class="text-sm font-medium text-gray-500 truncate">Total Mahasiswa</dt>
-                        <dd class="text-lg font-medium text-gray-900">{{ $stats['total_mahasiswa'] ?? 0 }} mahasiswa</dd>
-                    </dl>
+                <h4 class="font-bold text-gray-900 mb-1">Kelola Akun</h4>
+                <p class="text-xs text-gray-600">Kelola user dan role</p>
+            </div>
+        </a>
+
+        <a href="{{ route('admin.kelola-mitra') }}" class="group bg-white p-5 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-gray-200 hover:border-green-400 hover:-translate-y-1">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-14 h-14 bg-gradient-to-br from-green-600 to-emerald-700 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform shadow-lg">
+                    <i class="fas fa-building text-2xl text-white"></i>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-1">Kelola Mitra</h4>
+                <p class="text-xs text-gray-600">Kelola data mitra PKL</p>
+            </div>
+        </a>
+
+        <a href="{{ route('admin.validation') }}" class="group bg-white p-5 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-gray-200 hover:border-purple-400 hover:-translate-y-1">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-14 h-14 bg-gradient-to-br from-purple-600 to-pink-700 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform shadow-lg">
+                    <i class="fas fa-file-alt text-2xl text-white"></i>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-1">Berkas Mahasiswa</h4>
+                <p class="text-xs text-gray-600">Validasi dokumen</p>
+            </div>
+        </a>
+
+        <a href="{{ route('admin.jadwal-seminar.manage') }}" class="group bg-white p-5 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-gray-200 hover:border-orange-400 hover:-translate-y-1">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-14 h-14 bg-gradient-to-br from-orange-600 to-amber-700 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform shadow-lg">
+                    <i class="fas fa-calendar-alt text-2xl text-white"></i>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-1">Jadwal Seminar</h4>
+                <p class="text-xs text-gray-600">Kelola jadwal seminar</p>
+            </div>
+        </a>
+
+        <a href="{{ route('admin.rubrik.index') }}" class="group bg-white p-5 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-gray-200 hover:border-indigo-400 hover:-translate-y-1">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-14 h-14 bg-gradient-to-br from-indigo-600 to-blue-700 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform shadow-lg">
+                    <i class="fas fa-clipboard-list text-2xl text-white"></i>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-1">Kelola Rubrik</h4>
+                <p class="text-xs text-gray-600">Kelola rubrik penilaian</p>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<style>
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .stat-card {
+        animation: slideUp 0.6s ease-out forwards;
+        transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .stat-card:nth-child(1) { animation-delay: 0.1s; }
+    .stat-card:nth-child(2) { animation-delay: 0.2s; }
+    .stat-card:nth-child(3) { animation-delay: 0.3s; }
+    .stat-card:nth-child(4) { animation-delay: 0.4s; }
+</style>
+
+<div class="mb-8">
+    <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+        <i class="fas fa-chart-pie text-blue-600 mr-2"></i>
+        Status Berkas
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Total Mahasiswa -->
+        <div class="stat-card bg-white overflow-hidden shadow-xl rounded-2xl border-t-4 border-blue-500 hover:shadow-2xl">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Total Mahasiswa</p>
+                        <p class="text-3xl font-bold text-gray-900 mt-2">{{ $stats['total_mahasiswa'] ?? 0 }}</p>
+                        <p class="text-xs text-gray-500 mt-1">mahasiswa terdaftar</p>
+                    </div>
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Total Dosen -->
-    <div class="bg-white overflow-hidden shadow rounded-lg">
-        <div class="p-5">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <i class="fas fa-chalkboard-teacher text-2xl text-green-600"></i>
-                </div>
-                <div class="ml-5 w-0 flex-1">
-                    <dl>
-                        <dt class="text-sm font-medium text-gray-500 truncate">Total Dosen</dt>
-                        <dd class="text-lg font-medium text-gray-900">{{ $stats['total_dosen'] ?? 0 }} dosen</dd>
-                    </dl>
+        <!-- Total Dosen -->
+        <div class="stat-card bg-white overflow-hidden shadow-xl rounded-2xl border-t-4 border-green-500 hover:shadow-2xl">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Total Dosen</p>
+                        <p class="text-3xl font-bold text-gray-900 mt-2">{{ $stats['total_dosen'] ?? 0 }}</p>
+                        <p class="text-xs text-gray-500 mt-1">dosen pembimbing</p>
+                    </div>
+                    <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-chalkboard-teacher text-white text-2xl"></i>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Total Mitra -->
-    <div class="bg-white overflow-hidden shadow rounded-lg">
-        <div class="p-5">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <i class="fas fa-building text-2xl text-purple-600"></i>
-                </div>
-                <div class="ml-5 w-0 flex-1">
-                    <dl>
-                        <dt class="text-sm font-medium text-gray-500 truncate">Total Mitra</dt>
-                        <dd class="text-lg font-medium text-gray-900">{{ $stats['total_mitra'] ?? 0 }} mitra</dd>
-                    </dl>
+        <!-- Total Mitra -->
+        <div class="stat-card bg-white overflow-hidden shadow-xl rounded-2xl border-t-4 border-purple-500 hover:shadow-2xl">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Total Mitra</p>
+                        <p class="text-3xl font-bold text-gray-900 mt-2">{{ $stats['total_mitra'] ?? 0 }}</p>
+                        <p class="text-xs text-gray-500 mt-1">instansi mitra</p>
+                    </div>
+                    <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-700 rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-building text-white text-2xl"></i>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Berkas Pending -->
-    <div class="bg-white overflow-hidden shadow rounded-lg">
-        <div class="p-5">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <i class="fas fa-clock text-2xl text-yellow-600"></i>
-                </div>
-                <div class="ml-5 w-0 flex-1">
-                    <dl>
-                        <dt class="text-sm font-medium text-gray-500 truncate">Berkas Pending</dt>
-                        <dd class="text-lg font-medium text-yellow-600">{{ $stats['berkas_pending'] ?? 0 }} berkas</dd>
-                    </dl>
+        <!-- Berkas Pending -->
+        <div class="stat-card bg-white overflow-hidden shadow-xl rounded-2xl border-t-4 border-yellow-500 hover:shadow-2xl">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex-1">
+                        <p class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Berkas Pending</p>
+                        <p class="text-3xl font-bold text-yellow-600 mt-2">{{ $stats['berkas_pending'] ?? 0 }}</p>
+                        <p class="text-xs text-gray-500 mt-1">menunggu validasi</p>
+                    </div>
+                    <div class="w-14 h-14 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-clock text-white text-2xl"></i>
+                    </div>
                 </div>
             </div>
         </div>
@@ -239,62 +335,6 @@
                 @endif
             </div>
         </div>
-    </div>
-</div>
-
-<!-- Management Actions -->
-<div class="mt-8">
-    <h3 class="text-lg font-medium text-gray-900 mb-4">Menu Kelola</h3>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <a href="{{ route('admin.kelola-akun') }}" class="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow">
-            <div class="flex items-center">
-                <i class="fas fa-users-cog text-2xl text-blue-600 mr-4"></i>
-                <div>
-                    <h4 class="font-medium text-gray-900">Kelola Akun</h4>
-                    <p class="text-sm text-gray-600">Kelola user dan role</p>
-                </div>
-            </div>
-        </a>
-
-        <a href="{{ route('admin.kelola-mitra') }}" class="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow">
-            <div class="flex items-center">
-                <i class="fas fa-building text-2xl text-green-600 mr-4"></i>
-                <div>
-                    <h4 class="font-medium text-gray-900">Kelola Mitra</h4>
-                    <p class="text-sm text-gray-600">Kelola data mitra PKL</p>
-                </div>
-            </div>
-        </a>
-
-        <a href="{{ route('admin.validation') }}" class="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow">
-            <div class="flex items-center">
-                <i class="fas fa-file-alt text-2xl text-purple-600 mr-4"></i>
-                <div>
-                    <h4 class="font-medium text-gray-900">Berkas Mahasiswa</h4>
-                    <p class="text-sm text-gray-600">Validasi dokumen mahasiswa</p>
-                </div>
-            </div>
-        </a>
-
-        <a href="{{ route('admin.jadwal-seminar.manage') }}" class="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow">
-            <div class="flex items-center">
-                <i class="fas fa-calendar-alt text-2xl text-yellow-600 mr-4"></i>
-                <div>
-                    <h4 class="font-medium text-gray-900">Jadwal Seminar</h4>
-                    <p class="text-sm text-gray-600">Kelola jadwal seminar</p>
-                </div>
-            </div>
-        </a>
-
-        <a href="{{ route('admin.rubrik.index') }}" class="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow">
-            <div class="flex items-center">
-                <i class="fas fa-clipboard-list text-2xl text-indigo-600 mr-4"></i>
-                <div>
-                    <h4 class="font-medium text-gray-900">Kelola Rubrik</h4>
-                    <p class="text-sm text-gray-600">Kelola rubrik penilaian</p>
-                </div>
-            </div>
-        </a>
     </div>
 </div>
 

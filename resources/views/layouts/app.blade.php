@@ -31,12 +31,38 @@
             background-color: #2563eb; border-radius: 2px;
         }
         .nav-container { display: flex; align-items: center; gap: 8px; }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 77, 77, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(72, 219, 251, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        main, nav, footer {
+            position: relative;
+            z-index: 1;
+        }
     </style>
 </head>
-<body class="bg-gray-50">
+<body>
     @auth
     <!-- Navigation -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm border-b">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
@@ -160,11 +186,32 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t mt-12">
-        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
-            <p class="text-center text-sm text-gray-500">
-                &copy; {{ date('Y') }} Sistem Informasi Pengelolaan PKL. All rights reserved.
-            </p>
+    <footer class="border-t mt-12 bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fas fa-graduation-cap text-2xl text-indigo-600 mr-3"></i>
+                    <div>
+                        <p class="text-sm font-semibold text-gray-700">Sistem Informasi Pengelolaan PKL</p>
+                        <p class="text-xs text-gray-500">Politeknik Negeri Tanah Laut</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        <span class="text-sm">Bantuan</span>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-indigo-600 transition-colors">
+                        <i class="fas fa-envelope mr-1"></i>
+                        <span class="text-sm">Kontak</span>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-4 pt-4 border-t border-gray-200">
+                <p class="text-center text-xs text-gray-500">
+                    &copy; {{ date('Y') }} Sistem Informasi Pengelolaan PKL. All rights reserved. Made with <span class="text-red-500">❤</span>
+                </p>
+            </div>
         </div>
     </footer>
 
